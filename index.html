@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Prep — Prep</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h1>🎯 Prep</h1>
+        <p class="tagline">Interview Question Bank</p>
+      </div>
+      <div class="overall-progress">
+        <div class="overall-progress-label">
+          <span>Overall Progress</span>
+          <span id="overall-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overall-fill"></div>
+        </div>
+        <div class="overall-count" id="overall-count">0 / 0 completed</div>
+      </div>
+      <nav id="topic-nav"></nav>
+      <div class="sidebar-footer">
+        <button id="reset-btn" class="btn-ghost">Reset Progress</button>
+        <button id="export-btn" class="btn-ghost">Export</button>
+        <button id="import-btn" class="btn-ghost">Import</button>
+        <input type="file" id="import-file" accept=".json" hidden />
+      </div>
+    </aside>
+
+    <main id="main">
+      <header id="toolbar">
+        <input type="search" id="search" placeholder="Search questions… ( / to focus )" autocomplete="off" />
+        <div class="filters">
+          <button class="filter-btn active" data-difficulty="all">All</button>
+          <button class="filter-btn diff-easy" data-difficulty="easy">Easy</button>
+          <button class="filter-btn diff-medium" data-difficulty="medium">Medium</button>
+          <button class="filter-btn diff-hard" data-difficulty="hard">Hard</button>
+          <button class="filter-btn" data-status="pending" id="pending-filter">Unfinished only</button>
+        </div>
+      </header>
+      <div id="content"></div>
+    </main>
+  </div>
+
+  <!-- Question bank data (each file pushes topics into window.QB) -->
+  <script src="data/html-css.js"></script>
+  <script src="data/javascript.js"></script>
+  <script src="data/typescript.js"></script>
+  <script src="data/react.js"></script>
+  <script src="data/nextjs.js"></script>
+  <script src="data/nodejs.js"></script>
+  <script src="data/express-nest.js"></script>
+  <script src="data/lld.js"></script>
+  <script src="data/hld.js"></script>
+  <script src="data/sql.js"></script>
+  <script src="data/mongodb.js"></script>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
