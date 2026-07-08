@@ -21,6 +21,7 @@
   --code-bg: #0a0d12;
   --radius: 10px;
   --sidebar-w: 300px;
+  --sidebar-w-collapsed: 68px;
   --mono: "SF Mono", "JetBrains Mono", "Fira Code", Consolas, monospace;
 }
 
@@ -48,11 +49,59 @@ body {
   display: flex;
   flex-direction: column;
   z-index: 10;
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.sidebar-header { padding: 20px 20px 12px; }
-.sidebar-header h1 { font-size: 22px; letter-spacing: -0.5px; }
-.tagline { color: var(--text-dim); font-size: 13px; margin-top: 2px; }
+.sidebar-header {
+  padding: 20px 20px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.sidebar-title { flex: 1; min-width: 0; }
+.sidebar-header h1 { font-size: 22px; letter-spacing: -0.5px; white-space: nowrap; }
+.tagline { color: var(--text-dim); font-size: 13px; margin-top: 2px; white-space: nowrap; }
+
+.sidebar-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  width: 28px; height: 28px;
+  min-width: 28px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  line-height: 1;
+  padding: 0;
+}
+.sidebar-toggle:hover { color: var(--text); border-color: var(--text-faint); }
+
+/* ---------- Collapsed state ---------- */
+#app.sidebar-collapsed #sidebar { width: var(--sidebar-w-collapsed); }
+#app.sidebar-collapsed #main { margin-left: var(--sidebar-w-collapsed); }
+
+#app.sidebar-collapsed .sidebar-title,
+#app.sidebar-collapsed .overall-progress,
+#app.sidebar-collapsed .nav-item-title,
+#app.sidebar-collapsed .nav-item-pct,
+#app.sidebar-collapsed .nav-progress,
+#app.sidebar-collapsed .sidebar-footer .btn-ghost {
+  display: none;
+}
+
+#app.sidebar-collapsed .sidebar-header {
+  padding: 16px 0 12px;
+  justify-content: center;
+}
+#app.sidebar-collapsed .sidebar-toggle .toggle-icon { transform: rotate(180deg); }
+
+#app.sidebar-collapsed #topic-nav { padding: 10px 8px; }
+#app.sidebar-collapsed .nav-item { padding: 9px 0; text-align: center; }
+#app.sidebar-collapsed .nav-item-row { justify-content: center; gap: 0; font-size: 20px; }
+#app.sidebar-collapsed .sidebar-footer { justify-content: center; padding: 12px 8px; }
+
+.sidebar-toggle .toggle-icon { display: inline-block; transition: transform 0.25s; }
 
 .overall-progress { padding: 12px 20px 16px; border-bottom: 1px solid var(--border-subtle); }
 .overall-progress-label {
@@ -323,8 +372,10 @@ body {
 @media (max-width: 860px) {
   #sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
   #topic-nav { max-height: 200px; }
-  #app { flex-direction: column; }
-  #main { margin-left: 0; }
+  #app, #app.sidebar-collapsed { flex-direction: column; }
+  #main, #app.sidebar-collapsed #main { margin-left: 0; }
+  #app.sidebar-collapsed #sidebar { width: 100%; }
+  .sidebar-toggle { display: none; }
   #content { padding: 20px 16px 80px; }
   #toolbar { padding: 12px 16px; }
 }

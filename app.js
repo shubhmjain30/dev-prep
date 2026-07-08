@@ -94,6 +94,7 @@
           '<span class="nav-item-pct">' + s.done + '/' + s.total + '</span>' +
         '</div>' +
         '<div class="nav-progress"><div style="width:' + s.pct + '%"></div></div>';
+      btn.title = t.title;
       btn.addEventListener('click', function () {
         activeTopic = t.id;
         renderSidebar();
@@ -300,6 +301,25 @@
     };
     reader.readAsText(file);
     importFile.value = '';
+  });
+
+  /* ---------- sidebar collapse ---------- */
+  var COLLAPSE_KEY = 'interview-prep-sidebar-collapsed';
+  var app = document.getElementById('app');
+  var toggleBtn = document.getElementById('sidebar-toggle');
+
+  function applyCollapsed(collapsed) {
+    app.classList.toggle('sidebar-collapsed', collapsed);
+    toggleBtn.title = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+    toggleBtn.setAttribute('aria-label', toggleBtn.title);
+  }
+
+  applyCollapsed(localStorage.getItem(COLLAPSE_KEY) === '1');
+
+  toggleBtn.addEventListener('click', function () {
+    var collapsed = !app.classList.contains('sidebar-collapsed');
+    applyCollapsed(collapsed);
+    localStorage.setItem(COLLAPSE_KEY, collapsed ? '1' : '0');
   });
 
   /* ---------- init ---------- */
