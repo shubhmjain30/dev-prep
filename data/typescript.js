@@ -38,7 +38,7 @@ pay(10 as EUR); // error: brand mismatch
 <tr><td><code>any</code></td><td>Opt out of type checking</td><td>Assignable to and from anything; property access, calls, and indexing are all allowed unchecked. It is contagious — anything derived from an <code>any</code> becomes <code>any</code> too.</td></tr>
 <tr><td><code>unknown</code></td><td>Type-safe top type</td><td>Anything is assignable <em>to</em> <code>unknown</code>, but <code>unknown</code> is assignable to nothing (except <code>any</code>/<code>unknown</code>) until you narrow it. No property access or calls allowed unnarrowed.</td></tr>
 <tr><td><code>never</code></td><td>Bottom type — values that can't occur</td><td>No value is assignable to <code>never</code> except <code>never</code> itself. Produced by functions that always throw/loop forever, and by exhaustively-narrowed unions with no remaining members.</td></tr>
-<tr><td><code>void</code></td><td>"No meaningful return value"</td><td>Used as a function return type; distinct from <code>undefined</code> — a function typed to return <code>void</code> can still be implemented to return something (that value is just ignored by the caller), which is what makes array callback signatures like <code>forEach((x) =&gt; void</code>) flexible.</td></tr>
+<tr><td><code>void</code></td><td>"No meaningful return value"</td><td>Used as a function return type; distinct from <code>undefined</code> — a function typed to return <code>void</code> can still be implemented to return something (that value is just ignored by the caller), which is what makes array callback signatures like <code>forEach((x) =&gt; void)</code> flexible.</td></tr>
 </table>
 <pre><code>let a: any = 5;
 a.toUpperCase(); // no error, blows up at runtime

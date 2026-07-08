@@ -939,7 +939,10 @@ providers: [{ provide: APP_GUARD, useClass: ApiKeyGuard }]</code></pre>
 <h4>1. Define the strategy</h4>
 <pre><code>@Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(private readonly config: ConfigService) {
+  constructor(
+    private readonly config: ConfigService,
+    private readonly usersService: UsersService
+  ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
@@ -957,7 +960,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 }</code></pre>
 <h4>2. Register it in a module</h4>
 <pre><code>@Module({
-  imports: [PassportModule, ConfigModule],
+  imports: [PassportModule, ConfigModule, UsersModule], // UsersModule exports UsersService
   providers: [JwtStrategy],
   exports: [PassportModule]
 })

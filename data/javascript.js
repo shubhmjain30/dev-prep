@@ -1885,7 +1885,7 @@ panel = null; // ...and we drop our own reference...
       { id: 'js-59', q: 'What are WeakMap and WeakSet, and how do they differ from Map and Set? What problems do they solve?', a: `<p><code>WeakMap</code> and <code>WeakSet</code> are collections that hold their entries with <strong>weak references</strong> to objects — a reference that does not, by itself, keep the referenced object reachable for the garbage collector. If the only remaining reference to an object is as a key in a <code>WeakMap</code> (or a member of a <code>WeakSet</code>), the GC is free to collect it, and the entry is silently removed.</p>
 <table><tr><th></th><th><code>Map</code>/<code>Set</code></th><th><code>WeakMap</code>/<code>WeakSet</code></th></tr>
 <tr><td>Key/value references</td><td>strong — prevents GC</td><td>weak (keys for WeakMap, members for WeakSet) — allows GC</td></tr>
-<tr><td>Key types</td><td>any value</td><td>objects only (and, more recently, registered symbols) — no primitives</td></tr>
+<tr><td>Key types</td><td>any value</td><td>objects only (and, more recently, non-registered symbols) — no primitives</td></tr>
 <tr><td>Iterable?</td><td>yes (<code>.forEach</code>, <code>for...of</code>, <code>.keys()</code>, etc.)</td><td>no — no <code>.size</code>, no iteration, no <code>.clear()</code></td></tr>
 <tr><td>Why no iteration</td><td>n/a</td><td>the set of live entries can change at any moment (GC-driven), so enumerating it would be non-deterministic</td></tr>
 </table>

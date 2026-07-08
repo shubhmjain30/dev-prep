@@ -1480,6 +1480,8 @@ class Ledger {
       if (bal &gt; 0.01) creditors.push([userId, bal]);
       else if (bal &lt; -0.01) debtors.push([userId, -bal]);
     });
+    creditors.sort((a, b) =&gt; b[1] - a[1]); // largest creditor first
+    debtors.sort((a, b) =&gt; b[1] - a[1]);   // largest debtor first
 
     const transactions: Array&lt;{ from: string; to: string; amount: number }&gt; = [];
     let i = 0, j = 0;
